@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Side menu bar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+    }
+
+    body {
+        background-image: url(./images/Lambo-blue.jpg);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 100vh;
+        width: 100%;
+    }
+
+    header{
+        height: 80px;
+        width: 100vw;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+        justify-content: space-between;
+        align-items: center;
+        display: flex;
+        padding: 10px 5%;
+        position: relative;
+    }
+    header h1{
+        font-size: 35px;
+        font-weight: bold;
+        color: blue;
+    }
+
+    nav{
+        height: 100vh;
+        width: 230px;
+        display: flex;
+        gap: 30px;
+        flex-direction: column;
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding-top: 99px;
+        backdrop-filter: blur(10px);
+        box-shadow: 10px 0 10px rgba(0, 0, 0, 0.5);
+        z-index: 99;
+        transform: translateX(-150%);
+        transition: all 0.3s ease;
+    }
+
+    .active{
+        transform: translateX(0%);
+    }
+
+    nav a {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+        font-size: 20px;
+        margin-left: 20px;
+    }
+
+    nav a i {
+        color: blue;
+    }
+
+    nav a span {
+        display: none;
+    }
+
+   nav a:hover span{
+        display: inline;
+    }
+
+    nav .l-btn{
+        height: 28px;
+        width: 60px;
+        font-size: 16px;
+        font-weight: bold;
+        background-color: blue;
+        color: white;
+        border: none;
+        outline: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-left: 20px;
+    }
+
+    nav .c-btn{
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-weight: bold;
+        font-size: 18px;
+        color: black;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        outline: none;
+    }
+
+    header .t-btn{
+        height: 35px;
+        width: 35px;
+        font-weight: bold;
+        background-color: blue;
+        color: white;
+        border: none;
+        outline: none;
+        border-radius: 5px;                                                                                                                                                                                                                             
+        cursor: pointer;
+    }
+
+</style>
+
+<body>
+
+
+    <header>
+        <h1>Logo</h1>
+
+        <nav  id="sidebar">
+            <a href=""><i class="ri-home-4-fill"></i>&nbsp;<span>Home</span></a>
+            <a href=""><i class="ri-customer-service-2-fill"></i>&nbsp;<span>Services</span></a>
+            <a href=""><i class="fa-solid fa-address-book"></i>&nbsp;<span>Contacts</span></a>
+            <a href=""><i class="ri-shopping-cart-fill"></i>&nbsp;<span>Cart</span></a>
+            <button class="l-btn">Log in</button>
+            <button class="c-btn" id="c-btn"><i class="fa-solid fa-x"></i></button>
+        </nav>
+        <button class="t-btn" id="t-btn"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <script>
+
+        const tbtn = document.getElementById("t-btn");
+        const cbtn = document.getElementById("c-btn");
+        const sidebar = document.getElementById("sidebar");
+
+        tbtn.addEventListener('click', () => { 
+            sidebar.classList.add("active")     
+        })
+
+        cbtn.addEventListener('click', () => { 
+            sidebar.classList.remove("active")           
+        })
+    </script>
+
+</body>
+
+</html>
